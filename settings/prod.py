@@ -25,10 +25,10 @@ MANAGERS = ADMINS
 EMAIL_HOST = ""
 EMAIL_PORT = ""
 
-# WhiteNoise for static file serving
+# WhiteNoise for static files and bundled portfolio images
 MIDDLEWARE = [
     'django.middleware.security.SecurityMiddleware',
-    'whitenoise.middleware.WhiteNoiseMiddleware',
+    'core.middleware.PortfolioWhiteNoiseMiddleware',
 ] + MIDDLEWARE[1:]
 
 STATICFILES_STORAGE = 'whitenoise.storage.CompressedManifestStaticFilesStorage'
