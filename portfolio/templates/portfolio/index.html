@@ -14,14 +14,16 @@
 
 <div class="projects">
 {% for project in object_list %}
-    <div class="project">
+    <div class="project" style="min-height: 355px">
         <h2><a href="{% url 'portfolio_detail' project.slug %}">{{project.title}}</a></h2>
-        <a href="{% url 'portfolio_detail' project.slug %}"><img src="{{MEDIA_URL}}{{project.primary.small}}" class="primary" /></a>
+        <a href="{% url 'portfolio_detail' project.slug %}">
+            <img src="{{MEDIA_URL}}{{project.primary.small}}" class="primary" style="max-height: 350px" />
+        </a>
         {{project.description|make_lead:800|apply_markup:"markdown"}}
         <p><a class="button" href="{% url 'portfolio_detail' project.slug %}">Read More</a></p>
     </div>
 {% empty %}
-    <h2>Oopps...</h2>
+    <h2>Oops...</h2>
     <p>There doesn&rsquo;t appear to be anything here...</p>
 {% endfor %}
 </div>
