@@ -31,7 +31,14 @@ MIDDLEWARE = [
     'core.middleware.PortfolioWhiteNoiseMiddleware',
 ] + MIDDLEWARE[1:]
 
-STATICFILES_STORAGE = 'whitenoise.storage.CompressedManifestStaticFilesStorage'
+STORAGES = {
+    'default': {
+        'BACKEND': 'django.core.files.storage.FileSystemStorage',
+    },
+    'staticfiles': {
+        'BACKEND': 'whitenoise.storage.CompressedManifestStaticFilesStorage',
+    },
+}
 
 # PostgreSQL via DATABASE_URL env var
 DATABASES = {
